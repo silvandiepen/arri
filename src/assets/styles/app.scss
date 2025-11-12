@@ -1,0 +1,138 @@
+@mixin app() {
+
+	body,
+	html {
+		margin: 0;
+		background: var(--color-background);
+
+		height: 100vh;
+		scroll-snap-type: y mandatory;
+		overflow-x: hidden;
+		interpolate-size: allow-keywords;
+	}
+
+	body {
+		background-color: var(--color-accent);
+		background-image: radial-gradient(ellipse at center,
+				var(--color-background) 0%,
+				var(--color-background) 50%,
+				color-mix(in srgb, var(--color-background), black 10%) 100%);
+		background-attachment: fixed;
+		background-size: 100% 100%;
+		color: var(--color-foreground);
+		padding: 0;
+		margin: 0;
+		font-size: clamp(var(--font-size-base), 1.25vmin, var(--font-size-xl));
+		font-family: var(--font-family-body);
+
+		scroll-behavior: smooth;
+		-ms-overflow-style: -ms-autohiding-scrollbar;
+
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-primary) color-mix(in srgb, var(--color-foreground), transparent 90%);
+	}
+}
+
+/* Print Styles */
+@mixin print() {
+	@media print {
+		@page {
+			margin: 0;
+			size: auto;
+		}
+
+		body,
+		html {
+			background: white !important;
+			background-image: none !important;
+			height: auto;
+			overflow: visible;
+			scroll-snap-type: none;
+		}
+
+		/* Hide UI elements */
+		.ws-toolbar,
+		.ws-editor__stage>aside,
+		.ws-card--selected,
+		.ws-page__marquee,
+		.ws-card__drag,
+		.ws-editor__sidebar,
+		.ws-header,
+		button,
+		input,
+		.select-input,
+		.color-picker-popup,
+		.context-menu,
+		.popup,
+		.tooltip {
+			display: none !important;
+			position: absolute !important;
+		}
+		.ws-editor__stage{
+			width: 100vw !important;
+			flex-shrink: 0;
+		}
+
+		/* Ensure pages are visible and properly sized */
+		.ws-page {
+			display: block !important;
+			box-shadow: none !important;
+			// border: none !important;
+			margin: 0 !important;
+			page-break-inside: avoid;
+			width: 100% !important;
+			height: 100% !important;
+		}
+
+		.ws-page+.ws-page {
+			margin-top: 0 !important;
+			page-break-before: always;
+		}
+
+		// /* Ensure cards are visible */
+		.ws-card {
+			// display: flex !important;
+			// box-sizing: border-box !important;
+			// break-inside: avoid;
+			// page-break-inside: avoid;
+			// background: white !important;
+			// border: 1pt solid #333 !important;
+		}
+
+		/* Ensure text content is visible */
+		// .ws-card__text {
+		// 	opacity: 1 !important;
+		// 	color: #111 !important;
+		// 	font-family: inherit !important;
+		// 	font-size: inherit !important;
+		// 	font-weight: inherit !important;
+		// 	font-style: inherit !important;
+		// 	line-height: inherit !important;
+		// 	letter-spacing: inherit !important;
+		// }
+
+		// /* Remove placeholder text */
+		// .ws-card__text[contenteditable="true"]:empty:before {
+		// 	content: none !important;
+		// }
+
+		// /* Ensure grid layout works */
+		.ws-page__grid {
+			display: grid !important;
+			width: 100% !important;
+			height: 100% !important;
+			margin: 0 !important;
+			left: 0 !important;
+			align-content: start !important;
+			align-items: start !important;
+		}
+
+		/* Ensure fonts are loaded and applied */
+		* {
+			-webkit-print-color-adjust: exact !important;
+			print-color-adjust: exact !important;
+			color-adjust: exact !important;
+		}
+	}
+
+}
