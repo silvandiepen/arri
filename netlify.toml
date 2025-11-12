@@ -1,0 +1,25 @@
+[build]
+  functions = "netlify/functions"
+
+[functions]
+  included_files = ["netlify/functions/data/dogs.json"]
+
+[dev]
+  command = "vite"
+  # Netlify Dev proxy port (what you visit):
+  port = 8888
+  # Framework dev server port (Vite):
+  targetPort = 5173
+
+[[redirects]]
+  from = "/api/dogs"
+  to = "/.netlify/functions/dogs"
+  status = 200
+  force = true
+  query = {path = ":path"}
+
+[[redirects]]
+  from = "/api/dog-image"
+  to = "/.netlify/functions/dog-image"
+  status = 200
+  force = true
