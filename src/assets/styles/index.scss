@@ -1,0 +1,88 @@
+@use './fonts.scss' as fonts;
+@forward './reset.scss';
+@forward './base.scss';
+@forward './color/index.scss';
+@forward './typography.scss';
+@forward './content.scss';
+@forward './media.scss';
+@forward './icon/index.scss';
+@forward './icon-animations.scss';
+@forward './global.scss';
+@forward './app.scss';
+
+// Emit font-face and font variable CSS
+@include fonts.fonts();
+
+// Print styling: print worksheet pages cleanly
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  html, body {
+    background: white !important;
+    color: black !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* Remove app chrome but keep layout containers so pages remain visible */
+  .ws-toolbar,
+  .ws-multi,
+  .toast-container,
+  .popup {
+    display: none !important;
+  }
+
+  /* Ensure editor stage doesn't restrict printing */
+  .ws-editor {
+    grid-template-columns: 1fr !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+  }
+
+  .ws-editor__stage {
+    padding: 0 !important;
+    display: block !important;
+    align-items: initial !important;
+    justify-content: initial !important;
+    overflow: visible !important;
+  }
+
+  .ws-page {
+    box-shadow: none !important;
+    border: none !important;
+    page-break-after: always;
+    break-inside: avoid;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    overflow: visible !important;
+    background: white !important;
+
+    /* Ensure last page doesn't have extra blank page */
+    &:last-child {
+      page-break-after: auto;
+    }
+  }
+
+  .ws-page__grid {
+    overflow: visible !important;
+  }
+
+  .ws-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: visible !important;
+  }
+
+  /* Ensure all colors print as black/white for better contrast */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+}
