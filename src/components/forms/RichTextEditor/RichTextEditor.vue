@@ -184,7 +184,6 @@ import Link from '@tiptap/extension-link'
 import Underline from '@tiptap/extension-underline'
 import { Icons } from 'open-icon'
 import Icon from '../../ui/Icon/Icon.vue'
-import { useI18n } from '../../../composables/useI18n';
 import type { RichTextEditorProps } from './RichTextEditor.model'
 import { DEFAULT_FEATURES } from './RichTextEditor.model'
 import { markdownToHtml, htmlToMarkdown } from './markdown-utils'
@@ -203,7 +202,8 @@ const emit = defineEmits<{
 }>()
 
 const bemm = useBemm('tiko-rich-text-editor')
-const { t } = useI18n()
+// Simple translation passthrough with optional params signature for template usage
+const t: (key: string, params?: Record<string, unknown>) => string = (s) => s
 
 // Convert initial markdown content to HTML for the editor
 const initialContent = computed(() => {
@@ -236,7 +236,7 @@ const editor = useEditor({
       }
     })
   ],
-  onUpdate: ({ editor }) => {
+  onUpdate: ({ editor }: { editor: any }) => {
     // Convert HTML content to markdown when emitting
     const html = editor.getHTML()
     const markdown = htmlToMarkdown(html)
