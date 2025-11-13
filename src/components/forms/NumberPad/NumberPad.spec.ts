@@ -1,11 +1,11 @@
 import { mount } from '@vue/test-utils'
 import { describe, it, expect, vi } from 'vitest'
-import TNumberPad from './TNumberPad.vue'
+import NumberPad from './NumberPad.vue'
 
-// Mock TIcon
-vi.mock('../TIcon/TIcon.vue', () => ({
+// Mock Icon used by NumberPad
+vi.mock('../../ui/Icon/Icon.vue', () => ({
   default: {
-    name: 'TIcon',
+    name: 'Icon',
     template: '<i class="t-icon" :data-name="name"></i>',
     props: ['name']
   }
@@ -13,7 +13,7 @@ vi.mock('../TIcon/TIcon.vue', () => ({
 
 describe('TNumberPad.vue', () => {
   it('renders correctly with default props', () => {
-    const wrapper = mount(TNumberPad)
+    const wrapper = mount(NumberPad)
     
     expect(wrapper.find('[class*="number-pad"]').exists()).toBe(true)
     
@@ -23,7 +23,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('renders all number buttons 0-9', () => {
-    const wrapper = mount(TNumberPad)
+    const wrapper = mount(NumberPad)
     
     const buttons = wrapper.findAll('button')
     const numbers = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']
@@ -35,7 +35,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('emits number event when number button is clicked', async () => {
-    const wrapper = mount(TNumberPad)
+    const wrapper = mount(NumberPad)
     
     const button5 = wrapper.findAll('button').find(btn => btn.text() === '5')
     await button5?.trigger('click')
@@ -45,7 +45,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('emits clear event when clear button is clicked', async () => {
-    const wrapper = mount(TNumberPad)
+    const wrapper = mount(NumberPad)
     
     const clearButton = wrapper.find('.number-pad__button--clear')
     await clearButton.trigger('click')
@@ -54,7 +54,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('emits submit event when submit button is clicked', async () => {
-    const wrapper = mount(TNumberPad)
+    const wrapper = mount(NumberPad)
     
     const submitButton = wrapper.find('.number-pad__button--submit')
     await submitButton.trigger('click')
@@ -63,7 +63,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('hides clear button when showClear is false', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       props: {
         showClear: false
       }
@@ -73,7 +73,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('hides submit button when showSubmit is false', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       props: {
         showSubmit: false
       }
@@ -83,7 +83,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('disables all buttons when disabled is true', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       props: {
         disabled: true
       }
@@ -96,7 +96,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('disables only clear button when disableClear is true', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       props: {
         disableClear: true
       }
@@ -110,7 +110,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('disables only submit button when disableSubmit is true', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       props: {
         disableSubmit: true
       }
@@ -124,7 +124,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('applies size class when size prop is set', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       props: {
         size: 'small'
       }
@@ -136,7 +136,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('applies variant class when variant prop is set', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       props: {
         variant: 'rounded'
       }
@@ -148,7 +148,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('shuffles numbers when shuffle prop is true', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       props: {
         shuffle: true
       }
@@ -167,7 +167,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('uses custom clear icon when provided', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       props: {
         clearIcon: 'custom-clear-icon'
       }
@@ -179,7 +179,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('uses custom submit icon when provided', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       props: {
         submitIcon: 'custom-submit-icon'
       }
@@ -191,7 +191,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('renders custom clear slot content', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       slots: {
         clear: '<span class="custom-clear">Clear</span>'
       }
@@ -202,7 +202,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('renders custom submit slot content', () => {
-    const wrapper = mount(TNumberPad, {
+    const wrapper = mount(NumberPad, {
       slots: {
         submit: '<span class="custom-submit">OK</span>'
       }
@@ -213,7 +213,7 @@ describe('TNumberPad.vue', () => {
   })
 
   it('handles rapid button clicks', async () => {
-    const wrapper = mount(TNumberPad)
+    const wrapper = mount(NumberPad)
     
     const button1 = wrapper.findAll('button').find(btn => btn.text() === '1')
     const button2 = wrapper.findAll('button').find(btn => btn.text() === '2')
