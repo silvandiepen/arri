@@ -22,12 +22,8 @@
         :aria-label="`${option.label}${option.badge ? ` ${option.badge}` : ''}`"
       >
         <span :class="bemm('option-label')">{{ option.label }}</span>
-        <span
-          v-if="showBadge && option.badge"
-          :class="bemm('badge', ['', modelValue == option.value ? 'active' : ''])"
-          :style="badgeStyle(option.badgeColor)"
-        >
-          {{ option.badge }}
+        <span v-if="showBadge && option.badge" :class="bemm('badge', ['', modelValue == option.value ? 'active' : ''])">
+          <Badge :custom-color="option.badgeColor" size="small">{{ option.badge }}</Badge>
         </span>
       </button>
     </div>
@@ -38,6 +34,7 @@
 import { computed } from 'vue'
 import { useBemm } from 'bemm'
 import type { InputSwitchProps } from './InputSwitch.model'
+import Badge from '@/components/ui/Badge/Badge.vue'
 
 const props = withDefaults(defineProps<InputSwitchProps>(), {
   disabled: false,
@@ -55,29 +52,6 @@ const { bemm } = useBemm('input-switch')
 const ariaLabel = computed(() => {
   return props.options.map(opt => opt.label).join(', ')
 })
-
-const badgeStyle = (color?: string) => {
-  if (!color) return {}
-
-  return {
-    backgroundColor: color,
-    color: getContrastColor(color)
-  }
-}
-
-// Simple function to determine contrast color
-const getContrastColor = (hexColor: string): string => {
-  // Convert hex to RGB
-  const hex = hexColor.replace('#', '')
-  const r = parseInt(hex.substr(0, 2), 16)
-  const g = parseInt(hex.substr(2, 2), 16)
-  const b = parseInt(hex.substr(4, 2), 16)
-
-  // Calculate luminance
-  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255
-
-  return luminance > 0.5 ? '#000000' : '#FFFFFF'
-}
 
 const selectOption = (value: string) => {
   if (!props.disabled) {
