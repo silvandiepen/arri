@@ -93,7 +93,7 @@ export const handler = async (event: Event): Promise<Response> => {
     // Map images to reliable proxy URLs
     const mapped = results.map((d) => ({
       ...d,
-      image: ensureImageUrl(d),
+      image: ensureImageUrl(d, event),
     }));
 
     const total = mapped.length;
@@ -145,7 +145,7 @@ function getSearchParams(event: Event): URLSearchParams {
   return sp;
 }
 
-function ensureImageUrl(d: any): string {
+function ensureImageUrl(d: any, event: Event): string {
   // Always serve via our image proxy for reliability
   const id = d?.id ?? Math.floor(Math.random() * 1e6);
   const breed = Array.isArray(d?.breeds) && d.breeds.length ? String(d.breeds[0]) : 'dog';
@@ -154,5 +154,15 @@ function ensureImageUrl(d: any): string {
   params.set('breed', breed);
   params.set('width', '640');
   params.set('height', '420');
-  return `/api/dog-image?${params.toString()}`;
+  const base = getFunctionsBaseUrl(event);
+  return `${base}/dog-image?${params.toString()}`;
+}
+
+function getFunctionsBaseUrl(event: Event): string {
+  const headers = Object.fromEntries(
+    Object.entries((event as any).headers || {}).map(([k, v]) => [k.toLowerCase(), v as string || ''])
+  );
+  const proto = headers['x-forwarded-proto'] || 'http';
+  const host = headers['x-forwarded-host'] || headers['host'] || 'localhost:8888';
+  return `${proto}://${host}/.netlify/functions`;
 }
