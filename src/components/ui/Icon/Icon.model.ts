@@ -21,17 +21,19 @@ export interface IconProps {
   ariaLabel?: string
 }
 
-export enum IconSize {
-  SMALL = 'small',
-  MEDIUM = 'medium',
-  LARGE = 'large',
-  XL = 'xl'
-}
+export const IconSize = {
+  SMALL: 'small',
+  MEDIUM: 'medium',
+  LARGE: 'large',
+  XL: 'xl'
+} as const;
+export type IconSize = typeof IconSize[keyof typeof IconSize];
 
-export enum IconColor {
-  PRIMARY = 'primary',
-  SECONDARY = 'secondary',
-  SUCCESS = 'success',
-  WARNING = 'warning',
-  ERROR = 'error'
-}
+export const IconColor = {
+  PRIMARY: 'primary',
+  SECONDARY: 'secondary',
+  SUCCESS: 'success',
+  WARNING: 'warning',
+  ERROR: 'error'
+} as const;
+export type IconColor = typeof IconColor[keyof typeof IconColor];

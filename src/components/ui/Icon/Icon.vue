@@ -1,5 +1,5 @@
 <template>
-  <div :class="iconClasses" :aria-hidden="!ariaLabel" :aria-label="ariaLabel" v-bind="$attrs" v-html="iconContent" />
+  <div :class="iconClasses" :aria-hidden="!ariaLabel" :aria-label="ariaLabel || ''" v-bind="$attrs" v-html="iconContent" />
 </template>
 
 <script setup lang="ts">
@@ -110,12 +110,12 @@ watchEffect(async () => {
     return
   }
 
-  const iconName = iconMap[props.name] || props.name
+  const iconName: string = iconMap[props.name] ?? props.name
 
   try {
     // Check if it's a brand logo first
     if (brandSvgs[props.name]) {
-      iconContent.value = brandSvgs[props.name]
+      iconContent.value = brandSvgs[props.name] ?? ''
       isBrand.value = true
       return
     }
