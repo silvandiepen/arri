@@ -52,8 +52,8 @@ export function useColorMode() {
     const handler = () => { if (mode.value === 'system') apply(resolved.value); };
     // Modern browsers
     mm.addEventListener?.('change', handler);
-    // Fallback
-    // @ts-expect-error older safari
+    // Fallback for older Safari
+    // @ts-ignore
     mm.addListener?.(handler);
   });
 
@@ -67,4 +67,3 @@ export function useColorMode() {
     toggle,
   };
 }
-
