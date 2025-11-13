@@ -14,16 +14,10 @@
     />
     
     <div :class="bemm('actions')">
-      <Button
-        variant="secondary"
-        @click="handleCancel"
-      >
+      <Button :color="'secondary'" @click="handleCancel">
         {{ cancelLabel }}
       </Button>
-      <Button
-        variant="primary"
-        @click="handleConfirm"
-      >
+      <Button :color="'primary'" @click="handleConfirm">
         {{ confirmLabel }}
       </Button>
     </div>

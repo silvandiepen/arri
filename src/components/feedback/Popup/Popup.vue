@@ -66,6 +66,7 @@ import { popupService, popupRefs } from './Popup.service';
 import { Icons } from 'open-icon';
 import { useEventBus } from '@/utils/eventBus';
 import Button from '@/components/ui/Button/Button.vue';
+import { ButtonSize, ButtonVariant, ButtonType } from '@/components/ui/Button/Button.model';
 import { Color } from '@/types';
 import { ComponentPublicInstance, computed, useSlots, onMounted, onUnmounted } from 'vue';
 

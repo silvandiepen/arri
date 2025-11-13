@@ -47,7 +47,7 @@ import { Icons } from "open-icon";
 import { ButtonVariant } from "../ui/Button";
 import { useUi } from "@/utils";
 
-const props = defineProps<{
+defineProps<{
   items: Dog[];
   loading?: boolean;
 }>();

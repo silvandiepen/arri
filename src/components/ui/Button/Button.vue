@@ -135,7 +135,6 @@ const handleClick = (event: Event) => {
     height: 2em;
     line-height: 2em;
     padding: 0;
-    border: 1px solid red;
   }
 
   // Sizes

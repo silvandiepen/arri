@@ -1,9 +1,9 @@
 export const BaseColor = {
   RED: "#FF0000",
   GREEN: "#008000",
-  BLUE: "#0000FF",
-  YELLOW: "#FFFF00",
-  ORANGE: "#FFA500",
+  BLUE: "#025E73",
+  YELLOW: "#F29325",
+  ORANGE: "#D94F04",
   PURPLE: "#800080",
   BROWN: "#A52A2A",
   MAROON: "#800000",
@@ -23,11 +23,11 @@ export const BaseColor = {
   GRAY: "#808080",
   LIME: "#00FF00",
   OLIVE: "#808000",
-  AQUAMARINE: "#66CDAA",
+  AQUAMARINE: "#007172",
   TEAL: "#008080",
   SKYBLUE: "#87CEEB",
   NAVY: "#000080",
-  MIDNIGHT: "#191970",
+  MIDNIGHT: "#011F26",
   TAN: "#D2B48C",
 } as const;
 
@@ -54,11 +54,11 @@ export type TokenColor = typeof TokenName[keyof typeof TokenName];
 
 // Token *values* (hex) — enum-ish, no mapping object needed
 export const TokenValue = {
-  PRIMARY: BaseColor.AQUAMARINE,
-  SECONDARY: BaseColor.CORAL,
+  PRIMARY: BaseColor.YELLOW,
+  SECONDARY: BaseColor.AQUAMARINE,
   TERTIARY: BaseColor.INDIGO,
   QUATERNARY: BaseColor.KHAKI,
-  DARK: BaseColor.BLACK,
+  DARK: BaseColor.MIDNIGHT,
   LIGHT: BaseColor.WHITE,
   SUCCESS: BaseColor.GREEN,
   WARNING: BaseColor.ORANGE,
