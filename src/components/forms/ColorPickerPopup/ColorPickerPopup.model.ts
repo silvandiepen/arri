@@ -1,12 +1,12 @@
-import type { Colors } from '../../../types/color'
+import type Color from '../../../types/color'
 
 export interface ColorPickerPopupProps {
-  modelValue?: Colors
-  colors?: Colors[]
+  modelValue?: Color
+  colors?: Color[]
   placeholder?: string
   size?: 'small' | 'medium' | 'large'
 }
 
 export interface ColorPickerPopupEmits {
-  'update:modelValue': [value: Colors]
+  'update:modelValue': [value: Color]
 }

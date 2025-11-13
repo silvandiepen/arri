@@ -22,10 +22,8 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue'
 import { useBemm } from 'bemm'
-import { Icons } from 'open-icon'
 import { Icon } from '../../ui/Icon'
 import ColorPicker from '../ColorPicker/ColorPicker.vue'
-import { useI18n } from '../../../composables/useI18n';
 import { BaseColor } from '@/types/Colors'
 import { popupService } from '../../feedback/Popup/Popup.service'
 
@@ -36,12 +34,10 @@ const props = defineProps<{
   size?: 'small' | 'medium' | 'large',
 }>()
 
-const emit = defineEmits<{
-  'update:modelValue': [value: Colors]
-}>()
+const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 
 const bemm = useBemm('t-color-picker-popup')
-const { t } = useI18n()
+const t = (s: string) => s
 const injectedPopupService = inject<any>('popupService', null)
 
 const availableColors = computed(() => props.colors || Object.keys(BaseColor).map(k => k.toLowerCase()))
@@ -59,7 +55,7 @@ const openColorPicker = () => {
     props: {
       modelValue: props.modelValue,
       colors: availableColors.value,
-      'onUpdate:modelValue': (color: Colors) => {
+      'onUpdate:modelValue': (color: string) => {
         emit('update:modelValue', color)
         service.close()
       }
