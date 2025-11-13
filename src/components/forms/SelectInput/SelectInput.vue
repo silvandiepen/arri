@@ -88,7 +88,7 @@ const handleChange = (event: Event) => {
 
 <template>
 	<InputBase v-if="model !== undefined" :modelValue="model ?? undefined" :block="block" :label="label"
-		:description="description" :error="error" :size="size" :disabled="disabled"
+		:description="description" :error="error" :size="(size as any)" :disabled="disabled"
 		@update:modelValue="model = $event ?? null" @change="handleChange" @touched="$emit('touched', $event)">
 		<template #control="{ id, value: inputValue, disabled, handleInput }">
 			<select :id="id" :value="inputValue ?? ''" :class="bemm('control')" :disabled="disabled" @input="handleInput"
@@ -113,16 +113,16 @@ const handleChange = (event: Event) => {
 			</select>
 		</template>
 	</InputBase>
-	<InputBase v-else :modelValue="props.modelValue ?? undefined" :block="block" :label="label" :description="description"
-		:error="error" :size="size" :disabled="disabled" @update:modelValue="$emit('update:modelValue', $event)"
-		@change="handleChange" @touched="$emit('touched', $event)">
+    <InputBase v-else :modelValue="props.modelValue ?? undefined" :block="block" :label="label" :description="description"
+        :error="error" :size="(size as any)" :disabled="disabled" @update:modelValue="$emit('update:modelValue', $event ?? null)"
+        @change="handleChange" @touched="$emit('touched', $event)">
 		<template #control="{ id, value: inputValue, disabled, handleInput }">
 			<select :id="id" :value="inputValue ?? ''" :class="bemm('control')" :disabled="disabled" @change="
-				(e) => {
-					handleInput(e);
-					handleChange(e);
-				}
-			">
+            (e) => {
+                (handleInput as any)(e);
+                handleChange(e);
+            }
+            ">
 				<option v-if="allowNull" value="">
 					{{ nullLabel }}
 				</option>
