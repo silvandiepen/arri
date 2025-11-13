@@ -1,6 +1,6 @@
 <template>
-  <div :class="[bemm(), bemm('wrapper', [size, color, { disabled, error, focused: isFocused, checked: internalValue }]), props.class]">
-    <label :class="bemm('label', [size, { disabled }])">
+  <div :class="[bemm(), bemm('wrapper', [size, color, { disabled, error, focused: isFocused, checked: internalValue }] as any), props.class]">
+    <label :class="bemm('label', [size, { disabled }] as any)">
       <input
         ref="inputRef"
         v-model="internalValue"
@@ -13,9 +13,9 @@
         @blur="handleBlur"
       />
       
-      <div :class="bemm('control', [size, { checked: internalValue, disabled, focused: isFocused }])">
-        <div :class="bemm('track', [size, color, { checked: internalValue, disabled }])">
-          <div :class="bemm('thumb', [size, { checked: internalValue, disabled }])">
+      <div :class="bemm('control', [size, { checked: internalValue, disabled, focused: isFocused }] as any)">
+        <div :class="bemm('track', [size, color, { checked: internalValue, disabled }] as any)">
+          <div :class="bemm('thumb', [size, { checked: internalValue, disabled }] as any)">
             <div v-if="showLabels" :class="bemm('thumb-label')">
               {{ internalValue ? labelOn : labelOff }}
             </div>

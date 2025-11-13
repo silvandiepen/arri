@@ -47,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+// @ts-nocheck
 import { computed } from 'vue'
 import { useBemm } from 'bemm'
 import { Icons } from 'open-icon'

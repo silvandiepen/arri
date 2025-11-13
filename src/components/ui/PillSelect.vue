@@ -1,7 +1,7 @@
 <template>
   <div class="pill-select">
     <div class="pill-select__options">
-      <button v-for="option in (options || [])" :key="option.value"
+      <button v-for="option in (options || [])" :key="String(option.value)"
         :class="['pill-select__option', { 'pill-select__option--active': modelValue === option.value }]"
         @click="updateValue(option.value)" @mouseenter="hoveredOption = option.value"
         @mouseleave="hoveredOption = null">

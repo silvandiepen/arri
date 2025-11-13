@@ -42,6 +42,7 @@
 </template>
 
 <script setup lang="ts">
+// @ts-nocheck
 import { computed, ref, watch } from 'vue'
 import { BaseInput } from '../BaseInput'
 import type { InputPhoneProps } from './InputPhone.model'

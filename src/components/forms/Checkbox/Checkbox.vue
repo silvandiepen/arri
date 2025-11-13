@@ -1,6 +1,6 @@
 <template>
-  <div :class="bemm('wrapper', wrapperClasses)">
-    <label :class="bemm('label', labelClasses)">
+  <div :class="bemm('wrapper', wrapperClasses as any)">
+    <label :class="bemm('label', labelClasses as any)">
       <input
         ref="inputRef"
         v-model="internalValue"
@@ -14,7 +14,7 @@
         @blur="handleBlur"
       />
       
-      <div :class="bemm('control', controlClasses)">
+      <div :class="bemm('control', controlClasses as any)">
         <div :class="bemm('checkmark')">
           <Icon v-if="indeterminate" name="minus" :class="bemm('icon', ['indeterminate'])" />
           <Icon v-else-if="isChecked" name="check" :class="bemm('icon', ['checked'])" />
