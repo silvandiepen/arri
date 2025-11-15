@@ -51,12 +51,14 @@ const currentYear = computed(() => new Date().getFullYear());
 
 <style lang="scss">
 .footer {
-  background-color: color-mix(in srgb, var(--color-background), var(--color-primary) 5%);
-  border-top: 1px solid color-mix(in srgb, var(--color-border), transparent 50%);
-  margin-top: auto;
+  padding: var(--space-l) var(--space);
 
   &__container {
     padding: var(--space-l) var(--space);
+
+    border-radius: var(--border-radius-l) var(--border-radius-l) 0 0;
+    background-image: linear-gradient( to bottom, color-mix(in srgb, var(--color-background), var(--color-primary) 5%), transparent);
+
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: var(--space-l);
@@ -92,8 +94,8 @@ const currentYear = computed(() => new Date().getFullYear());
 
   &__links-section {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: var(--space-l);
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: var(--spacing);
   }
 
   &__link-group {
@@ -130,27 +132,10 @@ const currentYear = computed(() => new Date().getFullYear());
 
   &__copyright {
     margin: 0;
-    font-size: 0.75em;
+    font-size: var(--font-size-xs);
+    opacity: .5;
     color: var(--color-text-tertiary);
   }
 }
 
-@media (max-width: 768px) {
-  .footer {
-    &__container {
-      grid-template-columns: 1fr;
-      gap: var(--space);
-    }
-
-    &__logo-section {
-      justify-content: center;
-    }
-
-    &__links-section {
-      grid-template-columns: 1fr;
-      gap: var(--space);
-      text-align: center;
-    }
-  }
-}
 </style>

@@ -15,7 +15,7 @@
       </nav>
       <div :class="bemm('actions')">
         <Button
-          :class="bemm('colormode')"
+          :class="bemm('colormode',['', modeIcon])"
           :variant="ButtonVariant.GHOST"
           :color="'primary'"
           :icon-only="true"
@@ -105,6 +105,17 @@ function toggleMode() {
   &__actions {
     display: flex;
     align-items: center;
+  }
+
+  &__colormode{
+    transform: rotate(0deg);
+    transition: .3s ease transform;
+    &--sun {
+      transform: rotate(180deg);
+    }
+    &:hover{
+      --icon-fill: color-mix(in srgb, var(--color-primary), transparent 50%);
+    }
   }
 }
 </style>

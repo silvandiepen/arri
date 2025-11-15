@@ -1,3 +1,5 @@
+
+export { Icons } from "open-icon"
 export interface IconProps {
   /**
    * Icon name
@@ -37,3 +39,5 @@ export const IconColor = {
   ERROR: 'error'
 } as const;
 export type IconColor = typeof IconColor[keyof typeof IconColor];
+
+

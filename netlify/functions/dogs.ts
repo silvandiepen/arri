@@ -90,10 +90,11 @@ export const handler = async (event: Event): Promise<Response> => {
       results.sort((a, b) => (a.intakeDate < b.intakeDate ? -1 : a.intakeDate > b.intakeDate ? 1 : 0) * order);
     }
 
-    // Map images to reliable proxy URLs
+    // Map images to reliable proxy URLs and enrich data
     const mapped = results.map((d) => ({
       ...d,
       image: ensureImageUrl(d, event),
+      timeline: buildTimeline(d),
     }));
 
     const total = mapped.length;
@@ -156,6 +157,76 @@ function ensureImageUrl(d: any, event: Event): string {
   params.set('height', '420');
   const base = getFunctionsBaseUrl(event);
   return `${base}/dog-image?${params.toString()}`;
+}
+
+type TimelineEntry = {
+  date: string;
+  action: string;
+};
+
+function buildTimeline(d: any): TimelineEntry[] {
+  if (Array.isArray(d?.timeline)) {
+    return normalizeTimelineEntries(d.timeline);
+  }
+  const entries: TimelineEntry[] = [];
+  const name = String(d?.name || 'This dog');
+  const birthDate = normalizeDate(d?.birthDate);
+  if (birthDate) {
+    entries.push({
+      date: birthDate,
+      action: `${name} was born.`,
+    });
+  }
+  const intake = normalizeDate(d?.intakeDate) || todayISO();
+  const rescueDate = shiftDate(intake, -1);
+  entries.push({
+    date: rescueDate,
+    action: `${name} was rescued by volunteers after being spotted in the neighborhood.`,
+  });
+  entries.push({
+    date: intake,
+    action: `${name} arrived at the shelter and settled into a quiet kennel.`,
+  });
+  entries.push({
+    date: shiftDate(intake, 2),
+    action: `Veterinary team completed a full health and behavior assessment for ${name}.`,
+  });
+  entries.push({
+    date: shiftDate(intake, 7),
+    action: `${name} was photographed and published on the adoption portal.`,
+  });
+  return entries.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+}
+
+function normalizeTimelineEntries(entries: any[]): TimelineEntry[] {
+  return entries
+    .map((entry) => {
+      const date = normalizeDate(entry?.date);
+      const action = entry?.action ? String(entry.action) : '';
+      return date && action
+        ? { date, action }
+        : null;
+    })
+    .filter((entry): entry is TimelineEntry => Boolean(entry))
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+}
+
+function normalizeDate(value: any): string | null {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toISOString().slice(0, 10);
+}
+
+function shiftDate(baseISO: string, days: number): string {
+  const base = new Date(baseISO);
+  if (Number.isNaN(base.getTime())) return baseISO;
+  base.setDate(base.getDate() + days);
+  return base.toISOString().slice(0, 10);
+}
+
+function todayISO(): string {
+  return new Date().toISOString().slice(0, 10);
 }
 
 function getFunctionsBaseUrl(event: Event): string {

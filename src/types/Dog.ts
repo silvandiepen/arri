@@ -23,5 +23,10 @@ export interface Dog {
   goodWithDogs: boolean | null;
   goodWithCats: boolean | null;
   energyLevel: EnergyLevel;
+  timeline?: DogTimelineEntry[];
 }
 
+export interface DogTimelineEntry {
+  date: string;
+  action: string;
+}

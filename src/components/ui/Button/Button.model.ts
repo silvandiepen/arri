@@ -25,3 +25,5 @@ export const ButtonSize = {
 } as const;
 
 export type ButtonSize = typeof ButtonSize[keyof typeof ButtonSize];
+
+export { Colors as ButtonColor } from "@/types"

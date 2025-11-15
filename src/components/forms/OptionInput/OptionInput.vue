@@ -107,12 +107,12 @@ const handleSelect = (option: OptionInputOption) => {
 
 <style lang="scss" scoped>
 .option-input {
-  --option-input-border: var(--color-border);
+  --option-input-border: color-mix(in srgb, var(--color-foreground), transparent 85%);
   --option-input-background: var(--color-background);
-  --option-input-text: var(--color-text);
+  --option-input-text: var(--color-foreground);
   --option-input-selected-background: var(--color-primary);
-  --option-input-selected-text: var(--color-primary-text);
-  --option-input-hover-background: var(--color-surface);
+  --option-input-selected-text: var(--color-primary-text, var(--color-light));
+  --option-input-hover-background: color-mix(in srgb, var(--color-background), var(--color-primary) 10%);
   --option-input-disabled-opacity: 0.5;
   --option-input-error-border: var(--color-error);
 

@@ -19,7 +19,7 @@
             :class="bemm('overlay')"
             @pointerdown.stop="closePanel"
         />
-        <div :class="['panel', bemm('panel', ['', activePanel ? 'active' : '', position])]">
+        <div :class="['panel', bemm('panel', ['', activePanel ? 'active' : '', normalizedPosition])]" >
             <div :class="bemm('content')">
                 <slot name="content" />
             </div>
@@ -30,7 +30,7 @@
 <script lang="ts" setup>
 import { useBemm } from 'bemm';
 import { ref, onMounted, onUnmounted, type PropType } from 'vue';
-import { type ContextPanelConfig, ContextPanelConfigDefault, ContextPanelClickMode } from './ContextPanel.model';
+import { type ContextPanelConfig, ContextPanelConfigDefault, ContextPanelClickMode, ContextPanelPosition } from './ContextPanel.model';
 
 const bemm = useBemm('context-panel');
 const activePanel = ref(false);
@@ -49,6 +49,7 @@ const { id, position, clickMode, pressTime, vibrate, disabled, size } = {
     ...ContextPanelConfigDefault,
     ...props.config,
 };
+const normalizedPosition = String(position || ContextPanelPosition.BOTTOM_CENTER).replace(/_/g, '-');
 
 const pressTimer = ref<number | null>(null);
 const isLongPress = ref(false);
@@ -110,7 +111,7 @@ const handlePointerLeave = (e: PointerEvent) => {
 
 const togglePanel = (e?: MouseEvent | PointerEvent) => {
     if (disabled) return;
-    if (e && position === 'click') {
+    if (e && normalizedPosition === ContextPanelPosition.CLICK) {
         clickX.value = Math.round(e.clientX);
         clickY.value = Math.round(e.clientY);
     }
@@ -187,7 +188,7 @@ defineExpose({
 
     .panel {
         --panel-shadow: var(--color-primary-text, #000);
-        background: var(--context-panel-background, var(--color-accent, #fff));
+        background: var(--context-panel-background,var(--color-background));
         border-radius: var(--context-panel-border-radius, var(--border-radius, 8px));
         box-shadow: 0 0 100px 0px color-mix(in srgb, var(--panel-shadow), transparent 75%),.25em .25em .5em 0px color-mix(in srgb, var(--panel-shadow), transparent 75%), -0.125em -.125em .5em color-mix(in srgb, var(--color-foreground), transparent 90%) inset;
         padding: var(--context-panel-padding);
@@ -226,7 +227,7 @@ defineExpose({
             right: var(--context-panel-pointer-right, auto);
             transform: translate(var(--context-panel-pointer-x, 0), var(--context-panel-pointer-y, 0))
                 rotate(var(--context-panel-pointer-rotation, 45deg)) scale(var(--context-panel-pointer-scale, 0));
-            background-color: var(--context-panel-pointer-color, var(--context-panel-background, var(--color-accent, #fff)));
+            background-color: var(--context-panel-pointer-color, var(--context-panel-background, var(--color-background)));
             border-radius: var(--context-panel-pointer-border-radius, 0.25em) 0 0 0;
             border-bottom-color: transparent;
             border-right-color: transparent;

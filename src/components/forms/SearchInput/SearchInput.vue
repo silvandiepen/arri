@@ -3,7 +3,18 @@
     v-model="modelValue"
     type="search"
     prefix-icon="search"
-    :clearable="clearable"
+    :size="props.size"
+    :variant="props.variant"
+    :label="props.label"
+    :description="props.description"
+    :error="props.error"
+    :disabled="props.disabled"
+    :readonly="props.readonly"
+    :required="props.required"
+    :clearable="props.clearable"
+    :clear-title="props.clearTitle"
+    :placeholder="props.placeholder"
+    :suffix-icon="props.suffixIcon"
     v-bind="$attrs"
     @focus="$emit('focus', $event)"
     @blur="$emit('blur', $event)"
@@ -21,7 +32,7 @@ defineOptions({
   inheritAttrs: false
 })
 
-withDefaults(defineProps<SearchInputProps>(), {
+const props = withDefaults(defineProps<SearchInputProps>(), {
   clearable: true,
   placeholder: 'Search...'
 })

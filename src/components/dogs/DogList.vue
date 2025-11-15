@@ -1,20 +1,22 @@
 <template>
-  <section :class="bemm()">
+  <section :class="bemm()" ref="listRoot">
     <header :class="bemm('toolbar')">
       <div :class="bemm('spacer')" />
       <div :class="bemm('views')">
         <Button
           :class="bemm('view', { m: 'tile', s: isTile })"
-          :variant="ButtonVariant.GHOST"
+          :variant="isTile ? ButtonVariant.SOLID : ButtonVariant.GHOST"
           :icon-only="true"
+          :color="ButtonColor.PRIMARY"
           :icon="Icons.BOARD_MULTI"
           @click="ui.setListMode('tile')"
           title="Tiles"
         ></Button>
         <Button
           :class="bemm('view', { m: 'list', s: isList })"
-          :variant="ButtonVariant.GHOST"
+          :variant="isList ? ButtonVariant.SOLID : ButtonVariant.GHOST"
           :icon-only="true"
+          :color="ButtonColor.PRIMARY"
           :icon="Icons.TEXT_ALIGN_JUSTIFY"
           @click="ui.setListMode('list')"
           title="List"
@@ -44,10 +46,10 @@ import type { Dog } from "@/types";
 import { useRouter } from "vue-router";
 import Button from "@/components/ui/Button/Button.vue";
 import { Icons } from "open-icon";
-import { ButtonVariant } from "../ui/Button";
+import { ButtonColor, ButtonVariant } from "../ui/Button";
 import { useUi } from "@/utils";
 
-defineProps<{
+const props = defineProps<{
   items: Dog[];
   loading?: boolean;
 }>();
@@ -61,6 +63,9 @@ const isList = computed(() => ui.listMode.value === "list");
 const bemm = useBemm("dog-list");
 const gridClass = computed(() => (isTile.value ? bemm("grid") : bemm("rows")));
 
+/**
+ * Navigates to the detail screen when a card is selected.
+ */
 function onSelect(id: number) {
   router.push({ name: "detail", params: { id } });
 }
@@ -88,9 +93,6 @@ function onSelect(id: number) {
     padding: var(--space-xs) var(--space-s);
     border-radius: var(--border-radius-s);
     cursor: pointer;
-  }
-  &__view--s {
-    background: #eef2ff;
   }
 
   &__grid {

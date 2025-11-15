@@ -87,6 +87,8 @@
           </div>
         </div>
 
+        <DogTimeline v-if="timelineEntries.length" :entries="timelineEntries" />
+
         <div :class="bemm('actions')">
           <Button
             :variant="ButtonVariant.OUTLINE"
@@ -112,6 +114,7 @@ import { Icon } from "@/components/ui/Icon";
 import Button from "@/components/ui/Button/Button.vue";
 import { ButtonVariant } from "@/components/ui/Button";
 import { Icons } from "open-icon";
+import DogTimeline from "@/components/dogs/DogTimeline.vue";
 
 const bemm = useBemm("detail-view");
 const route = useRoute();
@@ -121,6 +124,7 @@ const error = ref<string | null>(null);
 const isLoading = computed(() => store.status === "loading");
 const id = computed(() => Number(route.params.id));
 const dog = computed(() => store.byId(id.value));
+const timelineEntries = computed(() => dog.value?.timeline ?? []);
 
 onMounted(async () => {
   if (!dog.value) {
